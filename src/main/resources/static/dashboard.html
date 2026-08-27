@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard - PrepGemini</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="dashboard.html" class="logo" id="dashboardLogo">
+            <span>⚡</span> PrepGemini
+        </a>
+        <div class="nav-links">
+            <span id="userGreeting" style="font-weight: 500; font-size: 15px; color: var(--text-muted); margin-right: 15px;"></span>
+            <a href="interview.html" class="btn btn-secondary" style="padding: 8px 16px;">New Mock</a>
+            <button onclick="handleLogout()" class="btn btn-danger" style="padding: 8px 16px;">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        
+        <!-- Welcome banner -->
+        <section class="dashboard-header">
+            <div>
+                <h1 id="welcomeTitle">Welcome, Candidate!</h1>
+                <p style="color: var(--text-muted); margin-top: 5px;">Track your interview history and launch new mock evaluation sessions</p>
+            </div>
+            <div>
+                <a href="interview.html" class="btn btn-primary">Start New Interview</a>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <!-- Interview History Section -->
+            <section class="glass-panel history-section">
+                <h2>Interview History Logs</h2>
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Job Role</th>
+                                <th>Date Started</th>
+                                <th>Technical Score</th>
+                                <th>Communication Score</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--text-dark); padding: 40px 0;">
+                                    Loading history logs...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Global Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loadingText">Processing...</div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

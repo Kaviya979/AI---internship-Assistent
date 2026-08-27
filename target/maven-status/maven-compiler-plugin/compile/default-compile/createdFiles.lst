@@ -1,0 +1,17 @@
+com\interviewassistant\repository\InterviewQnARepository.class
+com\interviewassistant\service\InterviewService.class
+com\interviewassistant\repository\InterviewRepository.class
+com\interviewassistant\controller\AuthController$RegisterRequest.class
+com\interviewassistant\dto\StartInterviewRequest.class
+com\interviewassistant\controller\AuthController.class
+com\interviewassistant\dto\SubmitAnswersRequest.class
+com\interviewassistant\entity\InterviewQnA.class
+com\interviewassistant\controller\AuthController$LoginRequest.class
+com\interviewassistant\InterviewAssistantApplication.class
+com\interviewassistant\service\UserService.class
+com\interviewassistant\entity\User.class
+com\interviewassistant\controller\InterviewController.class
+com\interviewassistant\entity\Interview.class
+com\interviewassistant\service\GeminiService.class
+com\interviewassistant\dto\SubmitAnswersRequest$AnswerDto.class
+com\interviewassistant\repository\UserRepository.class

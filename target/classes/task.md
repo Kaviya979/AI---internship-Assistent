@@ -1,0 +1,25 @@
+# Tasks for AI Mock Interview Assistant
+
+- [x] Initialize project configuration
+  - [x] Create `pom.xml` with dependencies (Spring Boot, Spring Data JPA, MySQL Connector, BCrypt)
+  - [x] Create `application.properties` with database and Gemini configuration
+- [x] Create Backend Database Layer
+  - [x] Implement `User` entity and repository
+  - [x] Implement `Interview` entity and repository
+  - [x] Implement `InterviewQnA` entity and repository
+- [x] Create Backend Services & DTOs
+  - [x] Implement BCrypt utility / `UserService` for authentication
+  - [x] Implement `GeminiService` to call the Gemini API for questions and evaluation
+  - [x] Implement `InterviewService` to save interview sessions and feedback
+- [x] Create Backend REST Controllers
+  - [x] Implement `AuthController` for registration, login, logout, and session checks
+  - [x] Implement `InterviewController` to start interviews, submit answers, and retrieve history
+- [x] Create Frontend Static Assets
+  - [x] Implement `style.css` (Premium Glassmorphic Dark UI)
+  - [x] Implement `index.html` (Landing, Register, Login)
+  - [x] Implement `auth.js` for registration and login API calls
+  - [x] Implement `dashboard.html` and `dashboard.js` (Dashboard overview & past interview history list)
+  - [x] Implement `interview.html` and `interview.js` (Role selection, active Q&A flow with dynamic UI, evaluations summary)
+- [/] Verification
+  - [/] Verify compilation and startup (currently compiling with Maven)
+  - [x] Create step-by-step documentation on how to run the project (written to README.md)

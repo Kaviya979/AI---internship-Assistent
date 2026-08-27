@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mock Interview Assistant</title>
+    <meta name="description" content="Prepare for your dream technical and HR interviews with real-time feedback using Gemini AI.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="index.html" class="logo" id="headerLogo">
+            <span>⚡</span> PrepGemini
+        </a>
+        <div class="nav-links">
+            <a id="navLoginBtn" onclick="showAuthCard('login')">Login</a>
+            <a id="navRegisterBtn" onclick="showAuthCard('register')" class="btn btn-secondary" style="padding: 8px 16px;">Sign Up</a>
+        </div>
+    </header>
+
+    <!-- Main Hero and Auth Section -->
+    <main class="hero-container">
+        
+        <!-- Left Side: Hero Text -->
+        <section class="hero-text">
+            <h1>Elevate Your Interview Skills with <span>Gemini AI</span></h1>
+            <p>
+                Practice job-specific interview questions. Type your answers and receive instant, comprehensive feedback on technical score, communication effectiveness, key strengths, weaknesses, and detailed improvement suggestions.
+            </p>
+            <div class="hero-cta">
+                <button class="btn btn-primary" onclick="showAuthCard('register')">Get Started Free</button>
+                <button class="btn btn-secondary" onclick="scrollToFeatures()">Learn More</button>
+            </div>
+        </section>
+
+        <!-- Right Side: Interactive Auth Panel -->
+        <section class="auth-wrapper">
+            <!-- Login Card -->
+            <div id="loginCard" class="glass-panel auth-card">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Enter your credentials to continue your practice</p>
+                
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" class="form-control" placeholder="Enter your username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Sign In</button>
+                </form>
+                
+                <p class="auth-toggle-hint">
+                    Don't have an account? <a onclick="showAuthCard('register')">Register here</a>
+                </p>
+            </div>
+
+            <!-- Register Card (Hidden by default) -->
+            <div id="registerCard" class="glass-panel auth-card hidden">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join PrepGemini to start mock interviews</p>
+                
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="registerUsername">Username</label>
+                        <input type="text" id="registerUsername" class="form-control" placeholder="Choose a username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail" class="form-control" placeholder="name@example.com" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" class="form-control" placeholder="Min. 6 characters" required autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn btn-accent" style="width: 100%; margin-top: 10px;">Create Account</button>
+                </form>
+                
+                <p class="auth-toggle-hint">
+                    Already have an account? <a onclick="showAuthCard('login')">Log in here</a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loadingText">Processing...</div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        function showAuthCard(type) {
+            const loginCard = document.getElementById('loginCard');
+            const registerCard = document.getElementById('registerCard');
+            if (type === 'login') {
+                loginCard.classList.remove('hidden');
+                registerCard.classList.add('hidden');
+            } else {
+                loginCard.classList.add('hidden');
+                registerCard.classList.remove('hidden');
+            }
+        }
+
+        function scrollToFeatures() {
+            showToast('Sign up or log in to explore mock interviews!', 'success');
+        }
+    </script>
+</body>
+</html>

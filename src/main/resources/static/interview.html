@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Interview Session - PrepGemini</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="dashboard.html" class="logo" id="interviewHeaderLogo">
+            <span>⚡</span> PrepGemini
+        </a>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <button onclick="handleLogout()" class="btn btn-secondary" style="padding: 8px 16px;">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="interview-container">
+        
+        <!-- ============================================ -->
+        <!-- SCREEN 1: Setup & Job Role Selection -->
+        <!-- ============================================ -->
+        <section id="setupSection" class="glass-panel" style="padding: 40px; text-align: center;">
+            <h2 style="font-size: 32px; margin-bottom: 8px;">Select Your Target Role</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Choose a role below. Gemini AI will generate five customized technical and scenarios-based interview questions.</p>
+            
+            <div class="role-grid">
+                <div class="role-card glass-panel" onclick="startNewMock('Java Developer')">
+                    <span class="role-icon">☕</span>
+                    <h3>Java Developer</h3>
+                    <p>Spring Boot, Multithreading, Hibernate, OOP design</p>
+                </div>
+                <div class="role-card glass-panel" onclick="startNewMock('Python Developer')">
+                    <span class="role-icon">🐍</span>
+                    <h3>Python Developer</h3>
+                    <p>Django, FastAPI, Generators, GIL, Data structures</p>
+                </div>
+                <div class="role-card glass-panel" onclick="startNewMock('AI Engineer')">
+                    <span class="role-icon">🧠</span>
+                    <h3>AI Engineer</h3>
+                    <p>Transformers, Overfitting, LLMs, Deep Learning</p>
+                </div>
+                <div class="role-card glass-panel" onclick="startNewMock('Data Analyst')">
+                    <span class="role-icon">📊</span>
+                    <h3>Data Analyst</h3>
+                    <p>SQL joins, Statistics, Pandas, Data cleaning</p>
+                </div>
+                <div class="role-card glass-panel" onclick="startNewMock('HR')">
+                    <span class="role-icon">🤝</span>
+                    <h3>HR / Behavioral</h3>
+                    <p>Conflict resolution, Leadership, STAR method</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SCREEN 2: Active Q&A Flow -->
+        <!-- ============================================ -->
+        <section id="interviewSection" class="glass-panel hidden" style="padding: 40px;">
+            <div class="interview-progress">
+                <span id="questionCounter" style="font-weight: 600; font-size: 15px; color: var(--text-muted);">Question 1 of 5</span>
+                <div class="progress-bar-bg">
+                    <div id="progressBarFill" class="progress-bar-fill"></div>
+                </div>
+                <span id="progressPercentage" style="font-weight: 600; font-size: 15px; color: var(--secondary);">20%</span>
+            </div>
+
+            <div class="question-card">
+                <div class="question-num" id="questionBadge">Question 1</div>
+                <div class="question-text" id="questionDisplay">Loading question text...</div>
+                
+                <div class="form-group" style="margin-top: 30px;">
+                    <label for="answerInput" style="font-size: 15px; font-weight: 600; color: var(--text-main);">Your Answer</label>
+                    <textarea id="answerInput" class="form-control" placeholder="Type your answer here in detail. Take your time to write a structured response..." style="min-height: 180px;"></textarea>
+                </div>
+            </div>
+
+            <div class="interview-navigation">
+                <button id="prevBtn" class="btn btn-secondary" onclick="navigateQuestion(-1)">Back</button>
+                <button id="nextBtn" class="btn btn-primary" onclick="navigateQuestion(1)">Next Question</button>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SCREEN 3: Evaluation & Results -->
+        <!-- ============================================ -->
+        <section id="resultSection" class="glass-panel hidden" style="padding: 40px;">
+            <div class="result-header">
+                <span style="font-size: 13px; text-transform: uppercase; font-weight: 800; color: var(--secondary); letter-spacing: 0.1em;">Evaluation Report</span>
+                <h2 style="font-size: 36px; margin-top: 6px;" id="resultRoleTitle">Java Developer Mock Interview</h2>
+                <p style="color: var(--text-muted); margin-top: 6px;" id="resultDate">Evaluated on July 11, 2026</p>
+            </div>
+
+            <!-- Scores overview -->
+            <div class="result-scores">
+                <div class="score-card glass-panel">
+                    <div class="radial-progress">
+                        <svg>
+                            <circle class="circle-bg" cx="60" cy="60" r="50"></circle>
+                            <circle id="techScoreCircle" class="circle-val circle-tech" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                        </svg>
+                        <div class="score-number" id="techScoreDisplay">0%</div>
+                    </div>
+                    <label>Technical Score</label>
+                </div>
+                <div class="score-card glass-panel">
+                    <div class="radial-progress">
+                        <svg>
+                            <circle class="circle-bg" cx="60" cy="60" r="50"></circle>
+                            <circle id="commScoreCircle" class="circle-val circle-comm" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                        </svg>
+                        <div class="score-number" id="commScoreDisplay">0%</div>
+                    </div>
+                    <label>Communication</label>
+                </div>
+            </div>
+
+            <!-- Strengths and Weaknesses -->
+            <div class="strengths-weaknesses">
+                <div class="sw-column strengths-col glass-panel">
+                    <h3><span>✔</span> Key Strengths</h3>
+                    <ul class="sw-list" id="strengthsList">
+                        <li>Loading strengths...</li>
+                    </ul>
+                </div>
+                <div class="sw-column weaknesses-col glass-panel">
+                    <h3><span>✖</span> Areas for Improvement</h3>
+                    <ul class="sw-list" id="weaknessesList">
+                        <li>Loading weaknesses...</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Actionable suggestions -->
+            <div class="suggestions-card glass-panel">
+                <h3>💡 Actionable Improvement Suggestions</h3>
+                <ul class="sw-list" id="suggestionsList" style="margin-top: 10px;">
+                    <li>Loading suggestions...</li>
+                </ul>
+            </div>
+
+            <!-- Detailed accordion reviews -->
+            <div class="detailed-review-section">
+                <h3>Detailed Question Analysis</h3>
+                <div id="qnaReviewContainer">
+                    <!-- Accordions generated dynamically -->
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="dashboard.html" class="btn btn-primary" style="padding: 14px 30px;">Return to Dashboard</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loadingText">Processing...</div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/interview.js"></script>
+</body>
+</html>
